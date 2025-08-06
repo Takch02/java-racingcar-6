@@ -3,6 +3,7 @@ package racingcar.controller;
 import racingcar.domain.Attempt;
 import racingcar.domain.Car;
 import racingcar.service.PickNumberService;
+import racingcar.service.WinnerSearchService;
 import racingcar.view.GameMessageView;
 
 import java.util.List;
@@ -19,6 +20,7 @@ public class GameController {
 
     public void play() {
         GameMessageView view = new GameMessageView();
+        WinnerSearchService winnerSearchService = new WinnerSearchService();
         try {
             view.startMessage();
             List<Car> carList = inputController.carNames();
@@ -26,9 +28,11 @@ public class GameController {
             int attempts = inputController.attempts();
 
             for (int i = 0; i < attempts; i++) {
+                System.out.println((i + 1) + "번째");
                 playOneAttempt(carList);
             }
-
+            List<String> winners = winnerSearchService.winnerSearch(carList);
+            view.winnerMessage(winners);
         } catch (IllegalArgumentException e) {
             view.inputError();
         }
@@ -41,9 +45,8 @@ public class GameController {
             if (pickNumberService.isValidNumber(randomNumber) == true) {
                 car.addProgress();
                 car.addProgressBar();
-                view.executionResult(car);
             }
+            view.executionResult(car);
         }
-        view.indent();
     }
 }
