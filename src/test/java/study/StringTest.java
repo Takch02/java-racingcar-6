@@ -4,9 +4,20 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.Test;
+import racingcar.service.AttemptsNumberService;
+import racingcar.service.CarNameService;
+
+import java.util.List;
 
 public class StringTest {
 
+
+    @Test
+    void attemptsNumberService() {
+        AttemptsNumberService attemptsNumberService = new AttemptsNumberService();
+        int i = attemptsNumberService.notNegativeNumber("-1");
+        assertThat(i).isEqualTo(1);
+    }
     @Test
     void split_메서드로_주어진_값을_구분() {
         String input = "1,2";
