@@ -10,7 +10,7 @@ public class AttemptsNumberService {
     }
 
     private boolean isValidNumber(String stringNumber) {
-        if (stringNumber.matches("\\d+")) {  // 음수를 입력하면 false
+        if (stringNumber.matches("\\d+")) {  // 음수를 입력하면 false, 0 ~ 9 숫자만 true
             return true;
         }
         return false;

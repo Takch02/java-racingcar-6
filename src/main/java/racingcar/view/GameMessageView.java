@@ -20,17 +20,21 @@ public class GameMessageView {
         System.out.println("\n");
     }
     public void winnerMessage(List<String> winners) {
+        String winnerString = winnerFormat(winners);
+        System.out.println(winnerString);
+    }
+    public void inputError() {
+        System.out.println(GameMessage.inputError.getMessage());
+    }
+    private String winnerFormat(List<String> winners) {
         StringBuilder sb = new StringBuilder();
         sb.append(GameMessage.winnerMessage.getMessage());
         for (int i = 0; i < winners.size(); i++) {
             sb.append(winners.get(i));
-            if (i != winners.size() - 1) {
+            if (i != winners.size() - 1) {  // 마지막 우승자는 쉼표 X
                 sb.append(", ");
             }
         }
-        System.out.println(sb);
-    }
-    public void inputError() {
-        System.out.println(GameMessage.inputError.getMessage());
+        return sb.toString();
     }
 }

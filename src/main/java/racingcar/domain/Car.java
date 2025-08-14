@@ -2,8 +2,8 @@ package racingcar.domain;
 
 public class Car {
 
-    private String carName;
-    private StringBuilder progressBar;
+    private final String carName;
+    private final StringBuilder progressBar;
     private int progress;
 
     public Car(String carName) {
