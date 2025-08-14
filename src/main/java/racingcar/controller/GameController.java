@@ -12,34 +12,29 @@ public class GameController {
 
     private final InputController inputController;
     private final PickNumberService pickNumberService;
+    private final GameMessageView view;
 
-    public GameController(InputController inputController,  PickNumberService pickNumberService) {
+    public GameController(InputController inputController, PickNumberService pickNumberService, GameMessageView view) {
         this.pickNumberService = pickNumberService;
         this.inputController = inputController;
+        this.view = view;
     }
 
     public void play() {
-        GameMessageView view = new GameMessageView();
         WinnerSearchService winnerSearchService = new WinnerSearchService();
-        try {
-            view.startMessage();
-            List<Car> carList = inputController.carNames();
-            view.attemptMessage();
-            int attempts = inputController.attempts();
+        view.startMessage();
+        List<Car> carList = inputController.carNames();  // 일급 컬렉션 이용할 생각을...
+        view.attemptMessage();
+        int attempts = inputController.attempts();
 
-            for (int i = 0; i < attempts; i++) {
-                System.out.println((i + 1) + "번째");
-                playOneAttempt(carList);
-            }
-            List<String> winners = winnerSearchService.winnerSearch(carList);
-            view.winnerMessage(winners);
-        } catch (IllegalArgumentException e) {
-            view.inputError();
+        for (int i = 0; i < attempts; i++) {
+            playOneAttempt(carList);
         }
+        List<String> winners = winnerSearchService.winnerSearch(carList);
+        view.winnerMessage(winners);
     }
 
     public void playOneAttempt (List<Car> carList) {
-        GameMessageView view = new GameMessageView();
         for (Car car : carList) {
             int randomNumber = pickNumberService.pickNumber();
             if (pickNumberService.isValidNumber(randomNumber) == true) {
